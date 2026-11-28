@@ -10,14 +10,41 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 const children=n=>(n.children||[]).filter(Boolean);
 const index=[];let root;
 function visit(n,path=[]){const p=[...path,label(n)];if(n.url)index.push({n,path:p,italian:p.includes('Risorse italiane'),key:n.url,search:norm([n.name,n.description,n.url,...p].join(' '))});children(n).forEach(c=>visit(c,p))}
-function details(n){const d=$('details');d.replaceChildren(el('h2','',label(n)));d.hidden=false;selected=n;const close=el('button','detail-close','Chiudi scheda');close.onclick=()=>{d.hidden=true};d.append(close);if(n.url){const fav=el('button','',favorites.has(n.url)?'★ Rimuovi dai preferiti':'☆ Aggiungi ai preferiti');fav.onclick=()=>{if(favorites.has(n.url))favorites.delete(n.url);else favorites.add(n.url);saveFav();fav.textContent=favorites.has(n.url)?'★ Rimuovi dai preferiti':'☆ Aggiungi ai preferiti';if(scope==='favorites')$('search').oninput()};d.append(fav)}for(const [key,title] of [['description','Descrizione originale'],['usage','Contesto di utilizzo'],['opsec','Note operative']]){if(typeof n[key]==='string')d.append(el('p','',title+': '+n[key]))}try{const u=new URL(n.url);if(['http:','https:'].includes(u.protocol)){const a=el('a','','Apri la risorsa ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';d.append(a,el('p','',u.href))}}catch{}d.scrollIntoView({block:'nearest',behavior:'smooth'})}
-function branch(n,open=false){const wrap=el('div','branch');const cs=children(n);const b=el('button','node '+(cs.length?'folder':'leaf'),(cs.length?'▸ ':'↗ ')+label(n));wrap.append(b);if(cs.length){const group=el('div','children');group.hidden=true;wrap.append(group);let built=false;function toggle(){if(!built){cs.forEach(c=>group.append(branch(c)));built=true}group.hidden=!group.hidden;b.setAttribute('aria-expanded',String(!group.hidden));b.textContent=(group.hidden?'▸ ':'▾ ')+label(n)}b.setAttribute('aria-expanded','false');b.onclick=toggle;if(open)toggle()}else b.onclick=()=>details(n);return wrap}
-function render(){ $('tree').replaceChildren(branch(root,true));}
-$('reset').onclick=()=>{if(root)render();$('details').hidden=true;$('search').value='';$('results').hidden=true};
+function details(n){const d=$('details');d.replaceChildren(el('h2','',label(n)));const item=index.find(x=>x.n===n);if(item)d.append(el('p','breadcrumb',item.path.join(' › ')));d.hidden=false;selected=n;const close=el('button','detail-close','Chiudi scheda');close.onclick=()=>{d.hidden=true};d.append(close);if(n.url){const fav=el('button','',favorites.has(n.url)?'★ Rimuovi dai preferiti':'☆ Aggiungi ai preferiti');fav.onclick=()=>{if(favorites.has(n.url))favorites.delete(n.url);else favorites.add(n.url);saveFav();fav.textContent=favorites.has(n.url)?'★ Rimuovi dai preferiti':'☆ Aggiungi ai preferiti';if(scope==='favorites')$('search').oninput()};d.append(fav)}for(const [key,title] of [['description','Descrizione originale'],['usage','Contesto di utilizzo'],['opsec','Note operative']]){if(typeof n[key]==='string')d.append(el('p','',title+': '+n[key]))}try{const u=new URL(n.url);if(['http:','https:'].includes(u.protocol)){const a=el('a','','Apri la risorsa ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';d.append(a,el('p','',u.href))}}catch{}d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+const counts=new WeakMap();
+function count(n){if(counts.has(n))return counts.get(n);const v=(n.url?1:0)+children(n).reduce((s,c)=>s+count(c),0);counts.set(n,v);return v}
+const icons=['◈','◎','▦','◇','◉','▤','⌘','▧'];
+function branch(n,depth=0,openLevels=2,color=0){
+ const wrap=el('div','branch depth-'+Math.min(depth,4)+' tone-'+color%8);
+ const cs=children(n), b=el('button','node '+(cs.length?'folder':'leaf'));
+ const symbol=el('span','node-symbol',cs.length?icons[color%8]:'↗');
+ const title=el('span','node-label',label(n));b.append(symbol,title);
+ if(cs.length)b.append(el('span','node-count',String(count(n))));
+ wrap.append(b);
+ if(cs.length){
+  const group=el('div','children');group.hidden=true;wrap.append(group);let built=false;
+  function toggle(){
+   if(!built){cs.forEach((c,i)=>group.append(branch(c,depth+1,openLevels,depth<2?i+1:color)));built=true}
+   group.hidden=!group.hidden;b.setAttribute('aria-expanded',String(!group.hidden));symbol.textContent=group.hidden?icons[color%8]:'−';
+  }
+  b.setAttribute('aria-expanded','false');b.onclick=toggle;if(depth<openLevels)toggle();
+ }else b.onclick=()=>details(n);
+ return wrap;
+}
+function render(levels=2){$('tree').replaceChildren(branch(root,0,levels));}
+$('reset').onclick=()=>{if(root)render(1);$('details').hidden=true;$('search').value='';$('results').hidden=true};
+$('overview').onclick=()=>{if(root)render(2);$('canvas').scrollTo({top:0,left:0});};
+let zoom=100;
+function setZoom(v){zoom=Math.max(60,Math.min(150,v));$('tree').style.zoom=zoom+'%';$('zoom-value').textContent=zoom+'%';}
+$('zoom-out').onclick=()=>setZoom(zoom-10);
+$('zoom-in').onclick=()=>setZoom(zoom+10);
+$('zoom-value').onclick=()=>setZoom(100);
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('workspace').requestFullscreen()}catch{ $('workspace').classList.toggle('expanded')}};
+document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Esci da schermo intero':'Schermo intero'});
 $('theme').onclick=()=>{const light=document.documentElement.classList.toggle('light');$('theme').textContent=light?'Tema scuro':'Tema chiaro';try{localStorage.setItem('theme',light?'light':'dark')}catch{}};
 try{if(localStorage.getItem('theme')==='light'){$('theme').click()}}catch{}
 $('search').oninput=()=>{const q=norm($('search').value.trim());const r=$('results');r.replaceChildren();r.hidden=!q&&scope==='all';if(r.hidden)return;const matches=index.filter(item=>(scope==='all'||(scope==='italy'&&item.italian)||(scope==='favorites'&&favorites.has(item.key)))&&q.split(/\s+/).every(word=>item.search.includes(word)));r.append(el('p','',matches.length+' risultati'));const list=el('div');r.append(list);let shown=0;function more(){const end=Math.min(shown+100,matches.length);for(;shown<end;shown++){const item=matches[shown];const b=el('button','',item.path.join(' › '));b.onclick=()=>details(item.n);list.append(b)}load.hidden=shown>=matches.length}const load=el('button','','Mostra altri risultati');load.onclick=more;r.append(load);more()};
 $('scope').onchange=()=>{scope=$('scope').value;$('search').oninput()};
 $('reset').addEventListener('click',()=>{$('scope').value='all';scope='all'});
 async function get(path){const r=await fetch(path);if(!r.ok)throw Error(path+' '+r.status);return r.json()}
-try{const [original,italia,info]=await Promise.all([get('arf.json'),get('italia.json'),get('catalog-info.json')]);root={name:'FICARA OSINT',children:[original,italia]};visit(root);render();$('search').oninput();$('stats').textContent=info.resources.toLocaleString('it-IT')+' risorse originali · '+(index.length-info.resources)+' risorse italiane · '+info.nodes.toLocaleString('it-IT')+' nodi originali'}catch(e){$('stats').textContent='Catalogo non disponibile. Riprova o consulta il progetto originale.';console.error(e)}
+try{const [original,italia,info]=await Promise.all([get('arf.json'),get('italia.json'),get('catalog-info.json')]);root={name:'FICARA OSINT',children:[original,italia]};visit(root);render();$('search').oninput();$('stats').textContent=info.resources.toLocaleString('it-IT')+' risorse internazionali · '+(index.length-info.resources)+' italiane · '+index.length.toLocaleString('it-IT')+' totali';$('source-info').textContent='Catalogo importato: '+new Date(info.importedAt).toLocaleDateString('it-IT')}catch(e){$('stats').textContent='Catalogo non disponibile. Riprova o consulta il progetto originale.';console.error(e)}
