@@ -100,6 +100,261 @@
           "url": "https://facta.news/"
         }
       ]
+    },
+    {
+      "name": "Economia e finanza pubblica",
+      "children": [
+        {
+          "name": "Banca d’Italia",
+          "url": "https://www.bancaditalia.it/",
+          "description": "Statistiche economiche e finanziarie."
+        },
+        {
+          "name": "MEF",
+          "url": "https://www.mef.gov.it/",
+          "description": "Documenti di finanza pubblica."
+        },
+        {
+          "name": "Ragioneria generale dello Stato",
+          "url": "https://www.rgs.mef.gov.it/",
+          "description": "Bilanci e contabilità pubblica."
+        },
+        {
+          "name": "Corte dei conti",
+          "url": "https://www.corteconti.it/",
+          "description": "Relazioni e controllo della finanza pubblica."
+        },
+        {
+          "name": "CONSOB",
+          "url": "https://www.consob.it/",
+          "description": "Comunicazioni e vigilanza sui mercati."
+        },
+        {
+          "name": "IVASS",
+          "url": "https://www.ivass.it/",
+          "description": "Informazioni sul settore assicurativo."
+        },
+        {
+          "name": "Unioncamere",
+          "url": "https://www.unioncamere.gov.it/",
+          "description": "Analisi del sistema imprenditoriale."
+        }
+      ]
+    },
+    {
+      "name": "Giustizia e amministrazione",
+      "children": [
+        {
+          "name": "Corte costituzionale",
+          "url": "https://www.cortecostituzionale.it/",
+          "description": "Decisioni e comunicati."
+        },
+        {
+          "name": "Giustizia amministrativa",
+          "url": "https://www.giustizia-amministrativa.it/",
+          "description": "Decisioni della giustizia amministrativa."
+        },
+        {
+          "name": "Ministero della Giustizia",
+          "url": "https://www.giustizia.it/",
+          "description": "Documenti e statistiche istituzionali."
+        },
+        {
+          "name": "AgID",
+          "url": "https://www.agid.gov.it/",
+          "description": "Documentazione sulla pubblica amministrazione digitale."
+        },
+        {
+          "name": "ARAN",
+          "url": "https://www.aranagenzia.it/",
+          "description": "Contratti collettivi del pubblico impiego."
+        },
+        {
+          "name": "Dipartimento funzione pubblica",
+          "url": "https://www.funzionepubblica.gov.it/",
+          "description": "Politiche e documenti amministrativi."
+        }
+      ]
+    },
+    {
+      "name": "Scienza, salute e istruzione",
+      "children": [
+        {
+          "name": "ISS",
+          "url": "https://www.iss.it/",
+          "description": "Rapporti e informazioni di sanità pubblica."
+        },
+        {
+          "name": "AIFA",
+          "url": "https://www.aifa.gov.it/",
+          "description": "Informazioni ufficiali sui medicinali."
+        },
+        {
+          "name": "Ministero della Salute",
+          "url": "https://www.salute.gov.it/",
+          "description": "Dati e documenti sanitari pubblici."
+        },
+        {
+          "name": "MIM",
+          "url": "https://www.mim.gov.it/",
+          "description": "Informazioni e documentazione scolastica."
+        },
+        {
+          "name": "MUR",
+          "url": "https://www.mur.gov.it/",
+          "description": "Università e ricerca."
+        },
+        {
+          "name": "INVALSI",
+          "url": "https://www.invalsi.it/",
+          "description": "Rapporti sulle rilevazioni scolastiche."
+        },
+        {
+          "name": "CNR",
+          "url": "https://www.cnr.it/",
+          "description": "Ricerca e pubblicazioni."
+        },
+        {
+          "name": "ENEA",
+          "url": "https://www.enea.it/",
+          "description": "Energia e ricerca applicata."
+        }
+      ]
+    },
+    {
+      "name": "Energia, mobilità e comunicazioni",
+      "children": [
+        {
+          "name": "ARERA",
+          "url": "https://www.arera.it/",
+          "description": "Dati e regolazione dei servizi energetici e ambientali."
+        },
+        {
+          "name": "GSE",
+          "url": "https://www.gse.it/",
+          "description": "Dati e documentazione sulle energie rinnovabili."
+        },
+        {
+          "name": "Terna",
+          "url": "https://www.terna.it/",
+          "description": "Informazioni sul sistema elettrico."
+        },
+        {
+          "name": "MIT",
+          "url": "https://www.mit.gov.it/",
+          "description": "Trasporti e infrastrutture."
+        },
+        {
+          "name": "ENAC",
+          "url": "https://www.enac.gov.it/",
+          "description": "Dati e informazioni sull’aviazione civile."
+        },
+        {
+          "name": "AGCOM",
+          "url": "https://www.agcom.it/",
+          "description": "Rapporti su comunicazioni e media."
+        },
+        {
+          "name": "Autorità di regolazione dei trasporti",
+          "url": "https://www.autorita-trasporti.it/",
+          "description": "Regolazione dei trasporti."
+        }
+      ]
+    },
+    {
+      "name": "Regioni e territorio",
+      "children": [
+        {
+          "name": "Regione Calabria",
+          "url": "https://www.regione.calabria.it/",
+          "description": "Atti e informazioni regionali."
+        },
+        {
+          "name": "Regione Lombardia",
+          "url": "https://www.regione.lombardia.it/",
+          "description": "Servizi e documentazione regionale."
+        },
+        {
+          "name": "Open Data Lombardia",
+          "url": "https://www.dati.lombardia.it/",
+          "description": "Dataset regionali."
+        },
+        {
+          "name": "ARPA Lombardia",
+          "url": "https://www.arpalombardia.it/",
+          "description": "Monitoraggio ambientale."
+        },
+        {
+          "name": "ARPACAL",
+          "url": "https://www.arpacal.it/",
+          "description": "Monitoraggio ambientale in Calabria."
+        },
+        {
+          "name": "Comune di Lecco",
+          "url": "https://www.comune.lecco.it/",
+          "description": "Informazioni e documentazione comunale."
+        },
+        {
+          "name": "Provincia di Lecco",
+          "url": "https://www.provincia.lecco.it/",
+          "description": "Informazioni territoriali e amministrative."
+        }
+      ]
+    },
+    {
+      "name": "Cultura e patrimonio",
+      "children": [
+        {
+          "name": "Ministero della Cultura",
+          "url": "https://cultura.gov.it/",
+          "description": "Patrimonio culturale e documentazione."
+        },
+        {
+          "name": "ICCD",
+          "url": "https://iccd.cultura.gov.it/",
+          "description": "Catalogazione del patrimonio culturale."
+        },
+        {
+          "name": "OPAC SBN",
+          "url": "https://opac.sbn.it/",
+          "description": "Catalogo bibliografico nazionale."
+        },
+        {
+          "name": "Europeana",
+          "url": "https://www.europeana.eu/it",
+          "description": "Collezioni digitali europee."
+        },
+        {
+          "name": "Treccani",
+          "url": "https://www.treccani.it/",
+          "description": "Enciclopedia e approfondimenti."
+        }
+      ]
+    },
+    {
+      "name": "Fonti europee e internazionali in italiano",
+      "children": [
+        {
+          "name": "EUR-Lex",
+          "url": "https://eur-lex.europa.eu/",
+          "description": "Diritto dell’Unione europea."
+        },
+        {
+          "name": "Parlamento europeo",
+          "url": "https://www.europarl.europa.eu/portal/it",
+          "description": "Documenti e attività parlamentari."
+        },
+        {
+          "name": "Commissione europea",
+          "url": "https://commission.europa.eu/index_it",
+          "description": "Politiche e documentazione europea."
+        },
+        {
+          "name": "Portale dati europeo",
+          "url": "https://data.europa.eu/",
+          "description": "Catalogo europeo di dati aperti."
+        }
+      ]
     }
   ]
 }
