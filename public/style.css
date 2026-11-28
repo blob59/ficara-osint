@@ -4,3 +4,5 @@
 #audit-counts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}#audit-counts button{font-size:11px;padding:4px 8px}.toolbar{flex-wrap:wrap}.searchbox{min-width:240px}
 
 .seo-directory{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.seo-directory h2{font-size:22px;margin:0 0 8px}.seo-directory p{color:var(--muted);max-width:95ch}.directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.directory-grid ul{columns:2;list-style:none;padding:0}.directory-grid li{break-inside:avoid;margin:5px 0}.static-directory{max-width:1100px;margin:auto}.static-directory h1{font-size:32px;margin-top:20px}.directory-list li{margin:8px 0}.directory-list p{margin:3px 0;font-size:13px}@media(max-width:650px){.directory-grid ul{columns:1}}
+
+.state-unsafe{color:#ff8393;font-weight:700}.light .state-unsafe{color:#a51c36}

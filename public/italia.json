@@ -355,6 +355,86 @@
           "description": "Catalogo europeo di dati aperti."
         }
       ]
+    },
+    {
+      "name": "Webcam pubbliche autorizzate",
+      "children": [
+        {
+          "name": "Autostrade per l'Italia – webcam e traffico",
+          "url": "https://viabilita.autostrade.it/",
+          "description": "Portale ufficiale della viabilità autostradale con immagini pubblicate dal gestore."
+        },
+        {
+          "name": "Concessioni del Tirreno – webcam",
+          "url": "https://www.concessionideltirreno.it/",
+          "description": "Informazioni e immagini delle autostrade A10 e A12 pubblicate dal concessionario."
+        },
+        {
+          "name": "SkylineWebcams – Italia",
+          "url": "https://www.skylinewebcams.com/en/webcam/italia.html",
+          "description": "Webcam panoramiche e turistiche italiane, suddivise per località."
+        },
+        {
+          "name": "SkylineWebcams – Lombardia",
+          "url": "https://www.skylinewebcams.com/it/webcam/italia/lombardia.html",
+          "description": "Panorami urbani, laghi e montagne lombardi."
+        },
+        {
+          "name": "SkylineWebcams – mondo",
+          "url": "https://www.skylinewebcams.com/it/webcam.html",
+          "description": "Catalogo di webcam turistiche internazionali."
+        },
+        {
+          "name": "EarthCam – rete mondiale",
+          "url": "https://www.earthcam.com/",
+          "description": "Rete di webcam panoramiche e turistiche pubblicate per la visione del pubblico."
+        },
+        {
+          "name": "EarthCam – mappa",
+          "url": "https://www.earthcam.com/mapsearch/",
+          "description": "Mappa delle webcam della rete EarthCam."
+        },
+        {
+          "name": "EarthCam – Italia",
+          "url": "https://www.earthcam.com/network/?country=Italy",
+          "description": "Directory delle webcam italiane della rete."
+        },
+        {
+          "name": "Windy – webcam meteo",
+          "url": "https://www.windy.com/webcams",
+          "description": "Mappa di webcam meteorologiche pubbliche."
+        },
+        {
+          "name": "Bergfex – webcam montagna Italia",
+          "url": "https://www.bergfex.it/italien/webcams/",
+          "description": "Panorami, condizioni della neve e località montane."
+        },
+        {
+          "name": "Parks.it – webcam dei parchi",
+          "url": "https://www.parks.it/webcam/",
+          "description": "Directory delle webcam pubblicate dai parchi italiani."
+        },
+        {
+          "name": "Parks.it – mappa webcam",
+          "url": "https://www.parks.it/webcam/mappa.php",
+          "description": "Mappa delle webcam delle aree protette italiane."
+        },
+        {
+          "name": "National Park Service – webcam",
+          "url": "https://www.nps.gov/features/ard/webcams/",
+          "description": "Rete istituzionale statunitense di immagini dei parchi e dati sulla qualità dell'aria."
+        },
+        {
+          "name": "National Park Service – fauna",
+          "url": "https://www.nps.gov/subjects/watchingwildlife/webcams.htm",
+          "description": "Webcam naturalistiche pubblicate dal servizio dei parchi statunitense."
+        },
+        {
+          "name": "National Park Service – coste",
+          "url": "https://www.nps.gov/subjects/oceans/webcams.htm",
+          "description": "Webcam istituzionali dedicate alle coste e agli ambienti marini."
+        }
+      ]
     }
   ]
 }

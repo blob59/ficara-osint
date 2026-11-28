@@ -19,8 +19,8 @@ if(code>=200&&code<300){state='ok';note='Il server ha risposto al controllo HTTP
 else if([401,403,407,429,451].includes(code)){state='limited';note='Accesso o controllo automatico limitato dal server.'}
 else if([404,410].includes(code)){state='uncertain';note='HTTP '+code+' al controllo HEAD; verificare manualmente prima di dichiarare il link rimosso.';if(old[url]?.code===code&&old[url]?.source==='automatic'&&old[url]?.checkedAt?.slice(0,10)!==checkedAt.slice(0,10)){state='dead';note='HTTP '+code+' rilevato in due controlli su giorni diversi; resta possibile un falso positivo.'}}
 return {state,code,checkedAt,source:'automatic',note}
-}catch(e){return {state:'uncertain',checkedAt,source:'automatic',note:'Controllo non conclusivo: errore di rete, timeout o indirizzo non supportato.'}}}
+}catch(e){const code=e.cause?.code||e.code||'';if(/CERT|TLS|SELF_SIGNED|UNABLE_TO_VERIFY|UNABLE_TO_GET_ISSUER/i.test(code))return {state:'unsafe',checkedAt,source:'automatic',note:'Verifica TLS non riuscita. Non ignorare gli avvisi del browser.'};return {state:'uncertain',checkedAt,source:'automatic',note:'Controllo non conclusivo: errore di rete, timeout o indirizzo non supportato.'}}}
 await Promise.all(Array.from({length:6},async()=>{while(cursor<list.length){const url=list[cursor++];results[url]=await check(url)}}));
-for(const [url,entry] of Object.entries(old))if(entry.source==='user-report'&&results[url]?.state!=='dead')results[url]={...results[url],state:'limited',note:entry.note,source:'user-report',checkedAt:entry.checkedAt};
+for(const [url,entry] of Object.entries(old))if(entry.source==='user-report'&&results[url]?.state!=='dead')results[url]={...results[url],state:entry.state==='unsafe'?'unsafe':'limited',note:entry.note,source:'user-report',checkedAt:entry.checkedAt};
 await writeFile('public/link-status.json',JSON.stringify({checkedAt,results},null,2)+'\n');
 const totals={};for(const s of Object.values(results))totals[s.state]=(totals[s.state]||0)+1;console.log('Controlli:',list.length,totals);

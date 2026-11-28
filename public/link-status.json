@@ -2309,10 +2309,10 @@
       "note": "Il server ha risposto al controllo HTTP HEAD."
     },
     "https://insecam.org/": {
-      "state": "uncertain",
-      "checkedAt": "2026-11-28T10:41:16.116Z",
-      "source": "automatic",
-      "note": "Controllo non conclusivo: errore di rete, timeout o indirizzo non supportato."
+      "state": "unsafe",
+      "source": "user-report",
+      "checkedAt": "2026-11-28",
+      "note": "Il browser ha mostrato un avviso di connessione non privata. Evitare l'apertura; eventuali telecamere private non sono fonti autorizzate."
     },
     "https://tools.digitalmethods.net/netvizz/youtube/": {
       "state": "uncertain",
@@ -8103,6 +8103,36 @@
       "checkedAt": "2026-11-28T10:41:16.116Z",
       "source": "automatic",
       "note": "Il server ha risposto al controllo HTTP HEAD."
+    },
+    "https://insecam.org": {
+      "state": "unsafe",
+      "source": "user-report",
+      "checkedAt": "2026-11-28",
+      "note": "Il browser ha mostrato un avviso di connessione non privata. Evitare l'apertura; eventuali telecamere private non sono fonti autorizzate."
+    },
+    "http://insecam.org": {
+      "state": "unsafe",
+      "source": "user-report",
+      "checkedAt": "2026-11-28",
+      "note": "Il browser ha mostrato un avviso di connessione non privata. Evitare l'apertura; eventuali telecamere private non sono fonti autorizzate."
+    },
+    "http://insecam.org/": {
+      "state": "unsafe",
+      "source": "user-report",
+      "checkedAt": "2026-11-28",
+      "note": "Il browser ha mostrato un avviso di connessione non privata. Evitare l'apertura; eventuali telecamere private non sono fonti autorizzate."
+    },
+    "https://www.insecam.org/": {
+      "state": "unsafe",
+      "source": "user-report",
+      "checkedAt": "2026-11-28",
+      "note": "Il browser ha mostrato un avviso di connessione non privata. Evitare l'apertura; eventuali telecamere private non sono fonti autorizzate."
+    },
+    "http://www.insecam.org/": {
+      "state": "unsafe",
+      "source": "user-report",
+      "checkedAt": "2026-11-28",
+      "note": "Il browser ha mostrato un avviso di connessione non privata. Evitare l'apertura; eventuali telecamere private non sono fonti autorizzate."
     }
   }
 }

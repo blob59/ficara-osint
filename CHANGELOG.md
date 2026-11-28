@@ -28,3 +28,7 @@
 ## 1.6.0
 - SEO: titolo, descrizione, canonical, Open Graph e directory HTML navigabile anche senza JavaScript.
 - Generazione sitemap.xml e robots.txt, pagine statiche delle categorie internazionali e italiane.
+
+## 1.6.1
+- Directory di webcam pubbliche e panoramiche, con fonti ufficiali italiane e internazionali.
+- Stato di errore TLS e disabilitazione dei collegamenti segnalati come non sicuri anche nelle pagine statiche.
