@@ -19,3 +19,8 @@
 - Stato dei collegamenti, segnalazione GitHub e audit settimanale programmato.
 - MyAccident segnalato come accesso limitato sulla base della prova utente.
 - I risultati automatici non equivalgono a una verifica manuale di accessibilità.
+
+## 1.5.0
+- Primo audit automatico avviato dalla modifica del workflow; filtro e contatori per stato.
+- Ulteriori categorie italiane, traduzione delle note semplici e collegamento esplicito alla traduzione delle descrizioni originali.
+- Cache degli esiti identificata dal contenuto del report.
