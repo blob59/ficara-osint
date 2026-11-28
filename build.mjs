@@ -1,6 +1,7 @@
 import {mkdir,cp,writeFile,readFile,rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {generateSeo} from './scripts/seo.mjs';
 execFileSync(process.execPath,['--check','public/app.js'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','public/boot.js'],{stdio:'inherit'});
 const source='https://raw.githubusercontent.com/lockfale/OSINT-Framework/master/public/arf.json';
@@ -42,3 +43,5 @@ await writeFile('dist/app.js',js);
 for(const [oldName,newName] of Object.entries(names)) await rename('dist/'+oldName,'dist/'+newName);
 execFileSync(process.execPath,['--check','dist/'+names['app.js']],{stdio:'inherit'});
 console.log('Asset coordinati e verificati:',tag);
+
+await generateSeo(root,italian,names['style.css']);

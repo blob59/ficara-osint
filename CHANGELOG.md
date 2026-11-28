@@ -24,3 +24,7 @@
 - Primo audit automatico avviato dalla modifica del workflow; filtro e contatori per stato.
 - Ulteriori categorie italiane, traduzione delle note semplici e collegamento esplicito alla traduzione delle descrizioni originali.
 - Cache degli esiti identificata dal contenuto del report.
+
+## 1.6.0
+- SEO: titolo, descrizione, canonical, Open Graph e directory HTML navigabile anche senza JavaScript.
+- Generazione sitemap.xml e robots.txt, pagine statiche delle categorie internazionali e italiane.
