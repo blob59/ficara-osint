@@ -10,3 +10,7 @@
 - Albero orizzontale a colonne con ramo attivo, percorso cliccabile, pannello risorsa sempre visibile.
 - Nuova identità visiva, riepilogo dinamico, ricerca e preferiti, modalità a schermo intero.
 - Ulteriore dizionario italiano; cataloghi e licenza invariati.
+
+## 1.3.1
+- Asset e dati con nomi versionati per impedire l'uso combinato di file di versioni differenti.
+- Controllo sintattico JavaScript obbligatorio in compilazione e messaggio di errore di caricamento.

@@ -1,5 +1,8 @@
-import {mkdir,cp,writeFile,readFile} from 'node:fs/promises';
+import {mkdir,cp,writeFile,readFile,rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+execFileSync(process.execPath,['--check','public/app.js'],{stdio:'inherit'});
+execFileSync(process.execPath,['--check','public/boot.js'],{stdio:'inherit'});
 const source='https://raw.githubusercontent.com/lockfale/OSINT-Framework/master/public/arf.json';
 const res=await fetch(source,{signal:AbortSignal.timeout(60000)});
 if(!res.ok) throw Error('Catalogo originale non disponibile: '+res.status);
@@ -20,3 +23,21 @@ await writeFile('dist/arf.json',raw);
 await writeFile('dist/LICENSE',await readFile('LICENSE'));
 await writeFile('dist/catalog-info.json',JSON.stringify({source,sha256,italianResources:italianCount,resources:count,nodes,importedAt:new Date().toISOString()},null,2));
 console.log('Importazione integrale:',count,'risorse,',nodes,'nodi');
+
+ // Fingerprint each release's assets and data to prevent old cached JS/CSS
+ // from being paired with new HTML on the production domain.
+const version=JSON.parse(await readFile('package.json','utf8')).version;
+const tag=version+'-'+sha256.slice(0,12);
+const assetNames=['style.css','app.js','boot.js','logo.svg','arf.json','italia.json','catalog-info.json'];
+const names=Object.fromEntries(assetNames.map(n=>[n,n.replace(/(\.[^.]+)$/,'-'+tag+'$1')]));
+let html=await readFile('dist/index.html','utf8');
+let js=await readFile('dist/app.js','utf8');
+for(const [oldName,newName] of Object.entries(names)){
+ html=html.replaceAll('"'+oldName+'"','"'+newName+'"');
+ js=js.replaceAll("'"+oldName+"'","'"+newName+"'");
+}
+await writeFile('dist/index.html',html);
+await writeFile('dist/app.js',js);
+for(const [oldName,newName] of Object.entries(names)) await rename('dist/'+oldName,'dist/'+newName);
+execFileSync(process.execPath,['--check','dist/'+names['app.js']],{stdio:'inherit'});
+console.log('Asset coordinati e verificati:',tag);
