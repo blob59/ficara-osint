@@ -1,0 +1,105 @@
+{
+  "name": "Risorse italiane",
+  "children": [
+    {
+      "name": "Dati pubblici e statistiche",
+      "children": [
+        {
+          "name": "ISTAT",
+          "url": "https://www.istat.it/"
+        },
+        {
+          "name": "Dati.gov.it",
+          "url": "https://www.dati.gov.it/"
+        },
+        {
+          "name": "OpenCoesione",
+          "url": "https://opencoesione.gov.it/"
+        },
+        {
+          "name": "OpenBDAP",
+          "url": "https://openbdap.rgs.mef.gov.it/"
+        },
+        {
+          "name": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/"
+        }
+      ]
+    },
+    {
+      "name": "Normativa e istituzioni",
+      "children": [
+        {
+          "name": "Normattiva",
+          "url": "https://www.normattiva.it/"
+        },
+        {
+          "name": "Gazzetta Ufficiale",
+          "url": "https://www.gazzettaufficiale.it/"
+        },
+        {
+          "name": "Camera dei deputati",
+          "url": "https://www.camera.it/"
+        },
+        {
+          "name": "Senato",
+          "url": "https://www.senato.it/"
+        },
+        {
+          "name": "ANAC",
+          "url": "https://www.anticorruzione.it/"
+        },
+        {
+          "name": "Garante Privacy",
+          "url": "https://www.garanteprivacy.it/"
+        }
+      ]
+    },
+    {
+      "name": "Territorio e ambiente",
+      "children": [
+        {
+          "name": "ISPRA",
+          "url": "https://www.isprambiente.gov.it/"
+        },
+        {
+          "name": "INGV",
+          "url": "https://www.ingv.it/"
+        },
+        {
+          "name": "Protezione Civile",
+          "url": "https://www.protezionecivile.gov.it/"
+        },
+        {
+          "name": "Geoportale Lombardia",
+          "url": "https://www.geoportale.regione.lombardia.it/"
+        },
+        {
+          "name": "Copernicus",
+          "url": "https://www.copernicus.eu/"
+        }
+      ]
+    },
+    {
+      "name": "Archivi e verifica delle notizie",
+      "children": [
+        {
+          "name": "Internet Culturale",
+          "url": "https://www.internetculturale.it/"
+        },
+        {
+          "name": "Archivio Centrale dello Stato",
+          "url": "https://acs.cultura.gov.it/"
+        },
+        {
+          "name": "Pagella Politica",
+          "url": "https://pagellapolitica.it/"
+        },
+        {
+          "name": "Facta",
+          "url": "https://facta.news/"
+        }
+      ]
+    }
+  ]
+}
