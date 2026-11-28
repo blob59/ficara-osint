@@ -5,3 +5,8 @@
 - Zoom, vista panoramica, schermo intero e migliore adattamento ai monitor.
 - Percorso della risorsa e data importazione.
 - Catalogo originale e risorse italiane invariati.
+
+## 1.3.0
+- Albero orizzontale a colonne con ramo attivo, percorso cliccabile, pannello risorsa sempre visibile.
+- Nuova identità visiva, riepilogo dinamico, ricerca e preferiti, modalità a schermo intero.
+- Ulteriore dizionario italiano; cataloghi e licenza invariati.

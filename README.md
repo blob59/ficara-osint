@@ -10,3 +10,6 @@ Sviluppo locale: Node.js 20+, npm run build, quindi servire dist con un server s
 
 ## Versione 1.1.0
 Preferiti locali, filtro Italia, ricerca senza accenti e a più parole, nuove traduzioni e fonti pubbliche italiane. Il manifest include SHA-256 del catalogo originale importato e conteggio delle fonti italiane. `npm run check` controlla la sintassi JavaScript; `npm run build` convalida i dati. Le nuove fonti sono un elenco editoriale, non un test di raggiungibilità dei siti.
+
+## Versione 1.3.0
+Navigazione orizzontale a colonne: ogni categoria apre il ramo successivo, con percorso cliccabile e scheda laterale. Nessun dato del catalogo viene rimosso. Le descrizioni originali non tradotte sono indicate come tali.
