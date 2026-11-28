@@ -1,0 +1,10 @@
+{
+  "results": {
+    "https://myaccident.org/": {
+      "state": "limited",
+      "note": "Accesso bloccato nella prova effettuata da un utente; non è un errore 404.",
+      "source": "user-report",
+      "checkedAt": "2026-11-28"
+    }
+  }
+}

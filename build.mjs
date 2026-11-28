@@ -28,7 +28,7 @@ console.log('Importazione integrale:',count,'risorse,',nodes,'nodi');
  // from being paired with new HTML on the production domain.
 const version=JSON.parse(await readFile('package.json','utf8')).version;
 const tag=version+'-'+sha256.slice(0,12);
-const assetNames=['style.css','app.js','boot.js','logo.svg','arf.json','italia.json','catalog-info.json'];
+const assetNames=['style.css','app.js','boot.js','logo.svg','arf.json','italia.json','catalog-info.json','link-status.json'];
 const names=Object.fromEntries(assetNames.map(n=>[n,n.replace(/(\.[^.]+)$/,'-'+tag+'$1')]));
 let html=await readFile('dist/index.html','utf8');
 let js=await readFile('dist/app.js','utf8');

@@ -1,0 +1,30 @@
+name: Verifica collegamenti OSINT
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 3 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: ficara-link-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run check
+      - run: npm run audit
+      - name: Pubblica esiti
+        run: |
+          git config user.name "FICARA OSINT audit"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/link-status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Aggiorna esiti verifica collegamenti"
+          git pull --rebase origin main
+          git push origin HEAD:main

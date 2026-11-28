@@ -14,3 +14,8 @@
 ## 1.3.1
 - Asset e dati con nomi versionati per impedire l'uso combinato di file di versioni differenti.
 - Controllo sintattico JavaScript obbligatorio in compilazione e messaggio di errore di caricamento.
+
+## 1.4.0
+- Stato dei collegamenti, segnalazione GitHub e audit settimanale programmato.
+- MyAccident segnalato come accesso limitato sulla base della prova utente.
+- I risultati automatici non equivalgono a una verifica manuale di accessibilità.
